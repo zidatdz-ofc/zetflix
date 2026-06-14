@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZetFlix Mobile App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mockup Container Device */
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 892px;
+            background-color: #020d18;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        /* Content Area */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px; /* Space for nav bar */
+            scroll-behavior: smooth;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background-color: #051322;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 100;
+            padding: 0 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #afb8c1;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+            flex: 1;
+            height: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .nav-item.active {
+            color: #fff;
+            background-color: #ff0000;
+            border-radius: 25px;
+            height: 50px;
+            max-width: 85px;
+            margin: 0 5px;
+        }
+
+        .nav-item.active svg {
+            stroke: #fff;
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        
+        .header-nav {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .back-btn {
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        /* --- SCREEN 1: LOGIN --- */
+        #screen-login {
+            background: linear-gradient(rgba(2, 13, 24, 0.85), rgba(2, 13, 24, 0.95)), url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600') no-repeat center center;
+            background-size: cover;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 30px;
+            justify-content: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 60px;
+        }
+
+        .logo-play {
+            background-color: #e50914;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .logo-text span { color: #e50914; }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome-sub {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 11px;
+            color: #a0a0a0;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            background-color: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 16px 20px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .forgot-pass {
+            text-align: right;
+            color: #e50914;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .btn-red {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .separator {
+            text-align: center;
+            color: #a0a0a0;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .btn-google {
+            background-color: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 30px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+
+        .signup-prompt {
+            text-align: center;
+            font-size: 13px;
+            color: #fff;
+        }
+        .signup-prompt span { color: #e50914; cursor: pointer; font-weight: 600; }
+
+
+        /* --- SCREEN 2: HOME --- */
+        .home-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .home-tabs {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .home-tab-item {
+            color: #afb8c1;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .home-tab-item.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            padding: 6px 16px;
+            border: 1px solid #ff0000;
+            border-radius: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+
+        /* Carousel Hero Poster */
+        .hero-carousel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .side-poster {
+            width: 60px;
+            height: 220px;
+            object-fit: cover;
+            opacity: 0.3;
+            border-radius: 8px;
+        }
+
+        .center-poster {
+            width: 220px;
+            height: 310px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 0 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        /* Horizontal Movie List */
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 20px;
+            gap: 15px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar { display: none; }
+
+        .movie-card-thumb {
+            width: 110px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+
+        /* --- SCREEN 3: SEARCH / DISCOVER --- */
+        .search-container {
+            padding: 20px;
+        }
+
+        .search-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .search-bar-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-bar-box input {
+            width: 100%;
+            background-color: #9aa0a6;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 20px 14px 45px;
+            color: #202124;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .search-bar-box input::placeholder { color: #424242; }
+
+        .search-bar-box svg {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #202124;
+        }
+
+        .sub-heading-search {
+            font-size: 14px;
+            color: #afb8c1;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .recent-item {
+            background-color: #5f6368;
+            padding: 12px 20px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .trending-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .trending-tag {
+            background-color: #1a090d;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            color: #ff0000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .grid-categories {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .cat-card {
+            padding: 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            height: 50px;
+        }
+
+        /* Specific colors matching prompt */
+        .cat-action { background-color: #7a0010; }
+        .cat-comedy { background-color: #558b00; }
+        .cat-drama { background-color: #00695c; }
+        .cat-horror { background-color: #263238; }
+        .cat-romance { background-color: #1a237e; }
+        .cat-animation { background-color: #4a148c; }
+
+        .toggle-indicator {
+            width: 32px;
+            height: 18px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+
+
+        /* --- SCREEN 4: MY LIST --- */
+        .mylist-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            justify-content: space-between;
+        }
+
+        .mylist-title {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mylist-tabs {
+            display: flex;
+            gap: 15px;
+            padding: 0 20px 15px 20px;
+        }
+
+        .mylist-tab {
+            font-size: 14px;
+            font-weight: 600;
+            color: #afb8c1;
+            cursor: pointer;
+        }
+
+        .mylist-tab.active {
+            color: #ff0000;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 2px;
+        }
+
+        .grid-mylist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .mylist-item {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .mylist-poster-container {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .mylist-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tag-bookmark {
+            position: absolute;
+            top: 0;
+            right: 15px;
+            background-color: #ff0000;
+            width: 14px;
+            height: 22px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+        }
+
+        .mylist-title-text {
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .mylist-meta {
+            color: #a0a0a0;
+            font-size: 12px;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        /* Floating Menu Action Button */
+        .fab-menu {
+            position: absolute;
+            bottom: 95px;
+            right: 20px;
+            background-color: #ff0000;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+
+        /* --- SCREEN 5: PROFILE --- */
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+        }
+
+        .avatar-main {
+            width: 100%;
+            height: 100%;
+            background-color: #d9d9d9;
+            border-radius: 50%;
+        }
+
+        .avatar-edit-icon {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #111;
+            border: 1px solid #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-email {
+            color: #757575;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .menu-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 10px;
+        }
+
+        .menu-item {
+            background-color: #4f5b66;
+            padding: 14px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .upgrade-premium-banner {
+            width: calc(100% - 20px);
+            margin: 25px 10px;
+            background: linear-gradient(90deg, #ff0000 0%, #7b008a 100%);
+            padding: 18px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .premium-text h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+        .premium-text p { font-size: 12px; color: #e0e0e0; }
+
+
+        /* --- SCREEN 6: DETAIL MOVIE --- */
+        .hero-detail-banner {
+            width: 100%;
+            height: 320px;
+            position: relative;
+        }
+
+        .detail-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ff0000;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255,0,0,0.5);
+        }
+
+        .detail-info-section {
+            padding: 20px;
+        }
+
+        .genres-badge-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .badge-genre {
+            background-color: #1a090d;
+            border: 1px solid rgba(255,0,0,0.2);
+            color: #ff0000;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .detail-movie-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .meta-inline-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: #afb8c1;
+            margin-bottom: 20px;
+        }
+
+        .rating-box {
+            background-color: #1a090d;
+            color: #ff0000;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .hd-badge {
+            border: 1px solid #afb8c1;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .action-button-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn-action-play {
+            flex: 2;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-action-download {
+            flex: 2;
+            background-color: #2c3944;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-action-add {
+            flex: 1;
+            background-color: #2c3944;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .about-heading {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .about-description {
+            color: #afb8c1;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cast-section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cast-row {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+        }
+        .cast-row::-webkit-scrollbar { display: none; }
+
+        .cast-card-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 70px;
+            flex-shrink: 0;
+        }
+
+        .cast-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 6px;
+        }
+
+        .cast-name {
+            font-size: 10px;
+            text-align: center;
+            color: #fff;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div class="app-content" id="main-content-scroll">
+            
+            <div id="screen-login">
+                <div class="logo-area">
+                    <div class="logo-play">▶</div>
+                    <div class="logo-text">Zet<span>Flix</span></div>
+                </div>
+                
+                <h1 class="welcome-title">Welcome Back</h1>
+                <p class="welcome-sub">Sign in to continue watching</p>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" value="ZidaTdz07@gmail.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" value="••••••••••••">
+                </div>
+                
+                <div class="forgot-pass">Forgot password?</div>
+                
+                <button class="btn-red" onclick="navigateTo('home')">Sign In</button>
+                
+                <div class="separator">or continue with</div>
+                
+                <button class="btn-google" onclick="navigateTo('home')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Reference_Icon_%282010-2015%29.svg" width="16" alt="google">
+                    Continue with Google
+                </button>
+                
+                <p class="signup-prompt">Don't have an account? <span>Sign Up</span></p>
+            </div>
+
+            <div id="screen-home" class="hidden">
+                <div class="home-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <div class="logo-text" style="font-size: 20px;">Zet<span>Flix</span></div>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path><polygon points="12 17 22 17 22 21 2 21 2 17 12 17"></polygon></svg>
+                </div>
+                
+                <div class="mylist-tabs">
+                    <div class="home-tab-item search-title" style="margin:0; font-size: 22px; color: white;">Popular Movie</div>
+                </div>
+
+                <div class="hero-carousel">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=200" class="side-poster" alt="side-left">
+                    <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=400" class="center-poster" alt="avengers" onclick="openDetail('avengers')">
+                    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=200" class="side-poster" alt="side-right">
+                </div>
+
+                <div class="section-title">Trending Now</div>
+                <div class="horizontal-scroll">
+                    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=200" class="movie-card-thumb" alt="jumbo" onclick="openDetail('jumbo')">
+                    <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=200" class="movie-card-thumb" alt="sekawan" onclick="openDetail('sekawan')">
+                    <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=200" class="movie-card-thumb" alt="ipar" onclick="openDetail('tunggu')">
+                </div>
+            </div>
+
+            <div id="screen-search" class="hidden">
+                <div class="search-container">
+                    <div class="search-title">Discover</div>
+                    <div class="search-bar-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Movie, Drama, Comedy..">
+                    </div>
+
+                    <div class="sub-heading-search">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        RECENT
+                    </div>
+                    <div class="recent-list">
+                        <div class="recent-item" onclick="openDetail('sekawan')">Sekawan Limo <span>✕</span></div>
+                        <div class="recent-item" onclick="openDetail('tunggu')">Tunggu Aku Sukses Nanti <span>✕</span></div>
+                        <div class="recent-item" onclick="openDetail('avengers')">Avangers Endgame <span>✕</span></div>
+                    </div>
+
+                    <div class="sub-heading-search" style="color: #ff0000;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        Trending Search
+                    </div>
+                    <div class="trending-box">
+                        <div class="trending-tag" onclick="openDetail('jumbo')">Jumbo</div>
+                        <div class="trending-tag">Petaka Gunung Gede</div>
+                        <div class="trending-tag">Avangers Doomsday</div>
+                        <div class="trending-tag">Cars 3</div>
+                    </div>
+
+                    <div class="sub-heading-search" style="margin-top: 20px; font-weight: bold; color: white;">Browse Categories</div>
+                    <div class="grid-categories">
+                        <div class="cat-card cat-action">Action <div class="toggle-indicator"></div></div>
+                        <div class="cat-card cat-comedy">Comedy <div class="toggle-indicator"></div></div>
+                        <div class="cat-card cat-drama">Drama <div class="toggle-indicator"></div></div>
+                        <div class="cat-card cat-horror">Horor <div class="toggle-indicator"></div></div>
+                        <div class="cat-card cat-romance">Romance <div class="toggle-indicator"></div></div>
+                        <div class="cat-card cat-animation">Animation <div class="toggle-indicator"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="screen-mylist" class="hidden">
+                <div class="mylist-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" onclick="navigateTo('home')" style="cursor:pointer;"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    <div class="mylist-title">My List</div>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path><polygon points="12 17 22 17 22 21 2 21 2 17 12 17"></polygon></svg>
+                </div>
+
+                <div class="search-bar-box" style="margin: 0 20px 20px 20px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search Movie...">
+                </div>
+
+                <div class="mylist-tabs">
+                    <div class="mylist-tab active">All</div>
+                    <div class="mylist-tab">Movies</div>
+                    <div class="mylist-tab">Drama</div>
+                </div>
+
+                <div class="grid-mylist">
+                    <div class="mylist-item" onclick="openDetail('sekawan')">
+                        <div class="mylist-poster-container">
+                            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=200" class="mylist-poster" alt="sekawan">
+                            <div class="tag-bookmark"></div>
+                        </div>
+                        <div class="mylist-title-text">Sekawan Limo</div>
+                        <div class="mylist-meta">2026 • 2h 2m</div>
+                    </div>
+                    <div class="mylist-item" onclick="openDetail('jumbo')">
+                        <div class="mylist-poster-container">
+                            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=200" class="mylist-poster" alt="jumbo">
+                            <div class="tag-bookmark"></div>
+                        </div>
+                        <div class="mylist-title-text">Jumbo</div>
+                        <div class="mylist-meta">2026 • 1h 40m</div>
+                    </div>
+                    <div class="mylist-item">
+                        <div class="mylist-poster-container">
+                            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=200" class="mylist-poster" alt="petaka">
+                            <div class="tag-bookmark"></div>
+                        </div>
+                        <div class="mylist-title-text">Petaka Gunung Gede</div>
+                        <div class="mylist-meta">2025 • 1h 40m</div>
+                    </div>
+                    <div class="mylist-item" onclick="openDetail('tunggu')">
+                        <div class="mylist-poster-container">
+                            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=200" class="mylist-poster" alt="tunggu">
+                            <div class="tag-bookmark"></div>
+                        </div>
+                        <div class="mylist-title-text">Tunggu Aku Sukses Nanti</div>
+                        <div class="mylist-meta">2026 • 1h 40m</div>
+                    </div>
+                    <div class="mylist-item" onclick="openDetail('avengers')">
+                        <div class="mylist-poster-container">
+                            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=200" class="mylist-poster" alt="avengers">
+                            <div class="tag-bookmark"></div>
+                        </div>
+                        <div class="mylist-title-text">Avanger Endgame</div>
+                        <div class="mylist-meta">2019 • 3h 4m</div>
+                    </div>
+                </div>
+
+                <div class="fab-menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+                </div>
+            </div>
+
+            <div id="screen-profile" class="hidden">
+                <div class="header-nav">
+                    <button class="back-btn" onclick="navigateTo('home')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <div class="mylist-title">My Profile</div>
+                    <div style="width:24px;"></div>
+                </div>
+
+                <div class="profile-container">
+                    <div class="avatar-box">
+                        <div class="avatar-main"></div>
+                        <div class="avatar-edit-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="profile-name">Zida Tdz</div>
+                    <div class="profile-email">ZidaTdz07@gmail.com</div>
+
+                    <div class="menu-list">
+                        <div class="menu-item"><div class="menu-left">👤 Edit Profile</div> ➔</div>
+                        <div class="menu-item"><div class="menu-left">🔑 Change Password</div> ➔</div>
+                        <div class="menu-item"><div class="menu-left">📁 Subscription Plan</div> ➔</div>
+                        <div class="menu-item"><div class="menu-left">🌐 Language</div> ➔</div>
+                        <div class="menu-item"><div class="menu-left">🔔 Notification</div> ➔</div>
+                        <div class="menu-item"><div class="menu-left">📥 Download</div> ➔</div>
+                        <div class="menu-item"><div class="menu-left">❓ Help Center</div> ➔</div>
+                        <div class="menu-item" onclick="navigateTo('login')"><div class="menu-left">➔ Log Out</div> ➔</div>
+                    </div>
+
+                    <div class="upgrade-premium-banner">
+                        <div class="premium-text">
+                            <h4>👑 Upgrade to Premium</h4>
+                            <p>Watch in 4k & Multiple Device</p>
+                        </div>
+                        <div>➔</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="screen-detail" class="hidden">
+                <div class="header-nav" style="position: absolute; top:0; left:0; width:100%; z-index:10; background:linear-gradient(to bottom, rgba(0,0,0,0.7), transparent)">
+                    <button class="back-btn" onclick="closeDetail()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                </div>
+
+                <div class="hero-detail-banner">
+                    <img id="detail-img" src="" class="detail-main-img" alt="banner">
+                    <div class="play-overlay-btn">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                </div>
+
+                <div class="detail-info-section">
+                    <div class="genres-badge-row">
+                        <span class="badge-genre">Thriller</span>
+                        <span class="badge-genre">Full Movie</span>
+                    </div>
+
+                    <h2 class="detail-movie-title" id="detail-title">Movie Title</h2>
+
+                    <div class="meta-inline-info">
+                        <div class="rating-box">★ <span id="detail-rating">8.5</span></div>
+                        <span id="detail-year">2026</span>
+                        <span class="hd-badge">HD</span>
+                        <span id="detail-duration">1h 40m</span>
+                    </div>
+
+                    <div class="action-button-row">
+                        <button class="btn-action-play">▶ Play</button>
+                        <button class="btn-action-download">📥 Download</button>
+                        <button class="btn-action-add">+</button>
+                    </div>
+
+                    <div class="about-heading">About</div>
+                    <p class="about-description" id="detail-about">Movie description goes here...</p>
+
+                    <div class="cast-section-title">Cast</div>
+                    <div class="cast-row" id="detail-cast">
+                        </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-nav" id="app-bottom-nav">
+            <div class="nav-item active" id="nav-home" onclick="navigateTo('home')">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" id="nav-search" onclick="navigateTo('search')">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>Search</span>
+            </div>
+            <div class="nav-item" id="nav-mylist" onclick="navigateTo('mylist')">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>My List</span>
+            </div>
+            <div class="nav-item" id="nav-profile" onclick="navigateTo('profile')">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Profile</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Database data film tiruan agar sesuai dengan semua gambar asset Anda
+        const moviesDB = {
+            avengers: {
+                title: "Avengers Endgame",
+                year: "2019",
+                duration: "3h 1m",
+                rating: "8.5",
+                img: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=400",
+                about: "After the devastating events of Avengers: Infinity War (2018), the universe is in ruins. With the help of remaining allies, the Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.",
+                casts: [
+                    { name: "Robert Downey Jr", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100" },
+                    { name: "Chris Evans", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100" },
+                    { name: "Mark Ruffalo", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100" },
+                    { name: "Chris Hemsworth", img: "https://images.unsplash.com/photo-1628157582853-a796fa650a6a?q=80&w=100" }
+                ]
+            },
+            jumbo: {
+                title: "Jumbo",
+                year: "2025",
+                duration: "1h 42m",
+                rating: "8.5",
+                img: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400",
+                about: "Don, a chubby boy bullied as 'Jumbo', encounters Meri, a spirit seeking help to reunite with her troubled family's spirits. Their journey unfolds.",
+                casts: [
+                    { name: "Prince Poetiray", img: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=100" },
+                    { name: "Quin Salman", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100" },
+                    { name: "Yusuf Ozkan", img: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=100" },
+                    { name: "Graciella Abigail", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=100" }
+                ]
+            },
+            sekawan: {
+                title: "Sekawan Limo : 2 Gunung Klawih",
+                year: "2026",
+                duration: "2h 2m",
+                rating: "8.5",
+                img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400",
+                about: "Bagas, Lenni, Juna, Andrew, and Dicky reunite after three years to celebrate Andrew's son's birthday. However, the atmosphere turns tense when they witness Andrew's family threatened with becoming a sacrifice for black magic.",
+                casts: [
+                    { name: "Bayu Skak", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100" },
+                    { name: "Nadya Arina", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100" },
+                    { name: "Benedictus Siregar", img: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=100" },
+                    { name: "Firza Valaza", img: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=100" }
+                ]
+            },
+            tunggu: {
+                title: "Tunggu Aku Sukses Nanti",
+                year: "2026",
+                duration: "1h 50m",
+                rating: "8.5",
+                img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400",
+                about: "Every Eid, Arga is mocked by his successful relatives while he remains unemployed. Facing financial pressure and family struggles, he races to find a job and prove himself worthy of respect at the 2026 family gathering.",
+                casts: [
+                    { name: "Ardhit Erwandha", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100" },
+                    { name: "Lulu Tobing", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100" },
+                    { name: "Ariyo Wahab", img: "https://images.unsplash.com/photo-1628157582853-a796fa650a6a?q=80&w=100" },
+                    { name: "Adzana Ashel", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=100" }
+                ]
+            }
+        };
+
+        let currentActiveScreen = 'login';
+
+        // Fungsi Navigasi Halaman SPA (Single Page Application)
+        function navigateTo(screenId) {
+            // Sembunyikan semua screen terlebih dahulu
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-search').classList.add('hidden');
+            document.getElementById('screen-mylist').classList.add('hidden');
+            document.getElementById('screen-profile').classList.add('hidden');
+            document.getElementById('screen-detail').classList.add('hidden');
+
+            // Tampilkan screen target
+            document.getElementById('screen-' + screenId).classList.remove('hidden');
+            
+            // Atur status bar navigasi bawah
+            const navBar = document.getElementById('app-bottom-nav');
+            if (screenId === 'login') {
+                navBar.classList.add('hidden');
+            } else {
+                navBar.classList.remove('hidden');
+                
+                // Reset semua kelas active di navbar item
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Set item aktif berdasarkan id halaman
+                const activeNavItem = document.getElementById('nav-' + screenId);
+                if (activeNavItem) activeNavItem.classList.add('active');
+                
+                currentActiveScreen = screenId;
+            }
+            
+            // Scroll otomatis ke atas setiap pindah halaman
+            document.getElementById('main-content-scroll').scrollTop = 0;
+        }
+
+        // Fungsi Buka Layar Detail Film Secara Dinamis
+        function openDetail(movieKey) {
+            const movie = moviesDB[movieKey];
+            if (!movie) return;
+
+            document.getElementById('detail-title').innerText = movie.title;
+            document.getElementById('detail-year').innerText = movie.year;
+            document.getElementById('detail-duration').innerText = movie.duration;
+            document.getElementById('detail-rating').innerText = movie.rating;
+            document.getElementById('detail-about').innerText = movie.about;
+            document.getElementById('detail-img').src = movie.img;
+
+            // Generate loop data cast aktor/aktris
+            const castContainer = document.getElementById('detail-cast');
+            castContainer.innerHTML = '';
+            movie.casts.forEach(c => {
+                const castCard = document.createElement('div');
+                castCard.className = 'cast-card-item';
+                castCard.innerHTML = `
+                    <img src="${c.img}" class="cast-img" alt="${c.name}">
+                    <div class="cast-name">${c.name}</div>
+                `;
+                castContainer.appendChild(castCard);
+            });
+
+            // Sembunyikan halaman aktif saat ini dan munculkan detail halaman
+            document.getElementById('screen-' + currentActiveScreen).classList.add('hidden');
+            document.getElementById('screen-detail').classList.remove('hidden');
+            document.getElementById('main-content-scroll').scrollTop = 0;
+        }
+
+        function closeDetail() {
+            document.getElementById('screen-detail').classList.add('hidden');
+            document.getElementById('screen-' + currentActiveScreen).classList.remove('hidden');
+        }
+
+        // Inisialisasi awal saat aplikasi dibuka (Layar Login)
+        window.onload = function() {
+            navigateTo('login');
+        };
+    </script>
+</body>
+</html>
